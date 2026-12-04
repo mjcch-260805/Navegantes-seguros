@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navegantes Seguros: cartilla digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBF2; --card:#FFFFFF; --ink:#12355B; --muted:#4A6280;
+  --sea:#12355B; --sun:#FFC93C; --coral:#FF6B6B; --mint:#2BB673; --line:#D9E3EE;
+  --ok-bg:#E3F7EC; --bad-bg:#FFE9E9;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E2238; --card:#16314F; --ink:#FFF6DD; --muted:#B9CAE0; --line:#2C4B70;
+    --ok-bg:#12402C; --bad-bg:#4A2430; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E2238; --card:#16314F; --ink:#FFF6DD; --muted:#B9CAE0; --line:#2C4B70;
+  --ok-bg:#12402C; --bad-bg:#4A2430; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fredoka","Trebuchet MS",Arial,sans-serif;font-size:1.25rem;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 60px}
+header{background:var(--sea);color:#FFF6DD;padding:40px 20px 56px;text-align:center;border-radius:0 0 50% 50% / 0 0 28px 28px}
+header .boat{font-size:4rem;line-height:1}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:8px 0;font-weight:700;color:var(--sun)}
+header p{margin:0 auto;max-width:34ch;font-size:1.3rem}
+h2{font-size:1.9rem;margin:0 0 6px;font-weight:700}
+.intro{margin:28px 0 8px;font-size:1.3rem;text-align:center;color:var(--muted)}
+.rule{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:22px 24px;margin:26px 0}
+.rule:nth-of-type(1){border-color:var(--sun)}
+.rule:nth-of-type(2){border-color:var(--coral)}
+.rule:nth-of-type(3){border-color:var(--mint)}
+.rule:nth-of-type(4){border-color:#5B8DEF}
+.rule:nth-of-type(5){border-color:#B77CF0}
+.top{display:flex;align-items:center;gap:16px}
+.ico{font-size:3.4rem;line-height:1;flex:none}
+.do,.dont{border-radius:14px;padding:10px 14px;margin:10px 0}
+.do{background:var(--ok-bg)} .dont{background:var(--bad-bg)}
+.do b,.dont b{display:block}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 22px;background:var(--sea);color:#FFF6DD;font-weight:600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button{background:var(--sun);color:#12355B}}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+button:hover{filter:brightness(1.1)}
+.reveal{margin-top:10px;padding:12px 16px;border-radius:14px;background:var(--bg);border:2px dashed var(--line)}
+.reveal[hidden]{display:none}
+.quiz{background:var(--sea);color:#FFF6DD;border-radius:28px;padding:26px 24px;margin-top:40px}
+.quiz h2{color:var(--sun)}
+.opts{display:grid;gap:12px;margin-top:14px}
+.opts button{background:#FFF6DD;color:#12355B;text-align:left;border-radius:16px;padding:12px 18px}
+.opts button.right{background:#2BB673;color:#fff}
+.opts button.wrong{background:#FF6B6B;color:#fff}
+.fb{min-height:1.6em;margin-top:12px;font-weight:600}
+.bar{height:12px;background:#2C4B70;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+.final{text-align:center}
+.final .big{font-size:3rem}
+footer{text-align:center;color:var(--muted);font-size:1rem;margin-top:36px}
+@media (max-width:520px){.top{flex-direction:column;align-items:flex-start;gap:6px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="boat" aria-hidden="true">⛵</div>
+  <h1>Navegantes Seguros</h1>
+  <p>Cinco reglas para navegar en internet con cuidado, respeto y creatividad</p>
+</header>
+
+<main class="wrap">
+  <p class="intro">Internet es como el mar: se puede pasar muy bien, pero hay que saber navegar. ¡Conoce las reglas de un buen navegante!</p>
+
+  <section class="rule" aria-labelledby="r1">
+    <div class="top"><span class="ico" aria-hidden="true">🔒</span><h2 id="r1">Regla 1: Tus datos son un tesoro</h2></div>
+    <p>Tu nombre completo, tu dirección, tu colegio, tu teléfono y tus fotos son datos privados.</p>
+    <div class="do"><b>✅ Haz esto</b>Comparte tus datos solo con tu familia y tus docentes.</div>
+    <div class="dont"><b>❌ Evita esto</b>Publicar tu dirección o tu colegio en juegos y redes.</div>
+    <button data-r="a1">¿Qué harías?</button>
+    <div class="reveal" id="a1" hidden>Un jugador que no conoces te pide tu dirección “para enviarte un premio”. <b>No la des</b> y cuéntaselo a un adulto.</div>
+  </section>
+
+  <section class="rule" aria-labelledby="r2">
+    <div class="top"><span class="ico" aria-hidden="true">🗝️</span><h2 id="r2">Regla 2: Tu contraseña es tu llave</h2></div>
+    <p>Una buena contraseña mezcla letras, números y símbolos, y es difícil de adivinar.</p>
+    <div class="do"><b>✅ Haz esto</b>Usa una frase larga y secreta. Solo tu familia puede conocerla.</div>
+    <div class="dont"><b>❌ Evita esto</b>Prestarla a amigos o usar “1234” o tu fecha de cumpleaños.</div>
+    <button data-r="a2">¿Qué harías?</button>
+    <div class="reveal" id="a2" hidden>Un amigo te pide tu clave para “subirte de nivel”. <b>No se la prestes.</b> Un buen amigo entiende.</div>
+  </section>
+
+  <section class="rule" aria-labelledby="r3">
+    <div class="top"><span class="ico" aria-hidden="true">🕵️</span><h2 id="r3">Regla 3: Desconfía de los desconocidos</h2></div>
+    <p>No todas las personas en internet son quienes dicen ser.</p>
+    <div class="do"><b>✅ Haz esto</b>Acepta solo a personas que conoces en la vida real.</div>
+    <div class="dont"><b>❌ Evita esto</b>Abrir enlaces raros, aceptar regalos o encontrarte con alguien que conociste en línea.</div>
+    <button data-r="a3">¿Qué harías?</button>
+    <div class="reveal" id="a3" hidden>Llega un mensaje: “¡Ganaste un celular! Haz clic aquí”. <b>No abras el enlace</b> y avisa a tu docente o a tu familia.</div>
+  </section>
+
+  <section class="rule" aria-labelledby="r4">
+    <div class="top"><span class="ico" aria-hidden="true">🤝</span><h2 id="r4">Regla 4: Trata bien a los demás</h2></div>
+    <p>Detrás de cada pantalla hay una persona con sentimientos.</p>
+    <div class="do"><b>✅ Haz esto</b>Escribe mensajes amables y pide permiso antes de publicar fotos de otros.</div>
+    <div class="dont"><b>❌ Evita esto</b>Burlarte, poner apodos o compartir fotos de tus compañeros sin permiso.</div>
+    <button data-r="a4">¿Qué harías?</button>
+    <div class="reveal" id="a4" hidden>Tu grupo de chat se burla de un compañero. <b>No te unas</b>, no reenvíes el mensaje y dile a tu docente.</div>
+  </section>
+
+  <section class="rule" aria-labelledby="r5">
+    <div class="top"><span class="ico" aria-hidden="true">🆘</span><h2 id="r5">Regla 5: Si algo te asusta, pide ayuda</h2></div>
+    <p>Si ves algo que te incomoda o alguien te hace sentir mal, no es tu culpa.</p>
+    <div class="do"><b>✅ Haz esto</b>Cierra la pantalla, guarda el mensaje y cuéntaselo a un adulto de confianza.</div>
+    <div class="dont"><b>❌ Evita esto</b>Quedarte callado o responder con miedo.</div>
+    <button data-r="a5">¿Qué harías?</button>
+    <div class="reveal" id="a5" hidden>Alguien te envía una imagen que no te gusta. <b>Cierra, no respondas</b> y habla con tu docente o tu familia.</div>
+  </section>
+
+  <section class="quiz" aria-labelledby="qt">
+    <h2 id="qt">¡Prueba de navegante!</h2>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div id="qbox"></div>
+  </section>
+
+  <footer>Recurso educativo elaborado por María Juanita Conde Chaves · Ingeniería Multimedia · Servicio Social Unadista · UNAD · ODS 4</footer>
+</main>
+
+<script>
+document.querySelectorAll('button[data-r]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.r);
+    el.hidden=!el.hidden;
+    b.textContent=el.hidden?'¿Qué harías?':'Ocultar respuesta';
+  });
+});
+
+var Q=[
+ {q:'Un desconocido te pide tu dirección en un juego. ¿Qué haces?',o:['Se la doy, parece amable','No la doy y le cuento a un adulto'],a:1,f:'Tus datos son un tesoro: solo se comparten con tu familia y docentes.'},
+ {q:'¿Cuál es una contraseña más segura?',o:['1234','Mi.gato.Salta#2026'],a:1,f:'Una frase larga con letras, números y símbolos es más difícil de adivinar.'},
+ {q:'Te llega un mensaje: “¡Ganaste un premio! Haz clic aquí”. ¿Qué haces?',o:['Hago clic rápido','No lo abro y aviso a un adulto'],a:1,f:'Los enlaces raros pueden ser trampas. Desconfía y avisa.'},
+ {q:'Tus compañeros se burlan de alguien en el chat. ¿Qué haces?',o:['No participo y aviso al docente','Me río y reenvío el mensaje'],a:0,f:'Detrás de la pantalla hay una persona. El respeto también cuenta en internet.'},
+ {q:'Algo en internet te asusta. ¿Qué haces?',o:['Me quedo callado','Se lo cuento a un adulto de confianza'],a:1,f:'Pedir ayuda es de valientes y nunca es tu culpa.'}
+];
+var i=0,score=0,box=document.getElementById('qbox'),prog=document.getElementById('prog');
+
+function show(){
+  prog.style.width=(i/Q.length*100)+'%';
+  if(i>=Q.length){
+    var msg=score===Q.length?'¡Capitán o capitana de la seguridad digital!':score>=3?'¡Muy buen navegante! Repasa una regla más.':'¡Sigue practicando! Vuelve a leer las reglas.';
+    box.innerHTML='<div class="final"><div class="big" aria-hidden="true">🏆</div><h2>'+score+' de '+Q.length+' respuestas correctas</h2><p>'+msg+'</p><button id="again">Jugar otra vez</button></div>';
+    document.getElementById('again').onclick=function(){i=0;score=0;show();};
+    return;
+  }
+  var q=Q[i];
+  box.innerHTML='<p><b>Pregunta '+(i+1)+' de '+Q.length+'</b></p><p>'+q.q+'</p><div class="opts"></div><div class="fb" aria-live="polite"></div>';
+  var opts=box.querySelector('.opts');
+  q.o.forEach(function(t,k){
+    var b=document.createElement('button');b.textContent=t;
+    b.onclick=function(){answer(k,opts,b);};
+    opts.appendChild(b);
+  });
+}
+function answer(k,opts,btn){
+  var q=Q[i],bs=opts.querySelectorAll('button');
+  bs.forEach(function(b){b.disabled=true;});
+  var fb=box.querySelector('.fb');
+  if(k===q.a){score++;btn.classList.add('right');fb.textContent='¡Correcto! '+q.f;}
+  else{btn.classList.add('wrong');bs[q.a].classList.add('right');fb.textContent='Casi. '+q.f;}
+  var n=document.createElement('button');n.textContent=i===Q.length-1?'Ver resultado':'Siguiente';
+  n.style.marginTop='14px';n.style.background='#FFC93C';n.style.color='#12355B';
+  n.onclick=function(){i++;show();};
+  fb.parentNode.appendChild(n);n.focus();
+}
+show();
+</script>
+</body>
+</html>
